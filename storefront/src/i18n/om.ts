@@ -303,6 +303,11 @@ export const om: Dict = {
   'ft.orders': 'Ajajoota koo',
   'ft.notifications': 'Beeksisoota',
   'ft.cart': 'Kaartii',
+  'ft.credits': 'Galata suuraa',
+  'credits.title': 'Galata suuraa',
+  'credits.intro': 'Suuraan oomishaa fuula kanarra jiru Wikimedia Commons irraa kan fudhatame, hayyama bilisaa agarsiifameen kan itti fayyadamameedha. Suuraa kaasaniif galatoomaa.',
+  'credits.by': 'Suuraa kaase: {name}',
+  'credits.source': 'Madda',
   'ft.rights': '© {year} {name}. Mirgi seeraan eegameera. Gatiin Birrii Itoophiyaatiin (Br) dha.',
 
   'err.title': "Kana fe'uu hin dandeenye",

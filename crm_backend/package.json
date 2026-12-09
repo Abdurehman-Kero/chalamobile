@@ -9,7 +9,9 @@
     "migrate": "knex migrate:latest --knexfile knexfile.js",
     "rollback": "knex migrate:rollback --knexfile knexfile.js",
     "seed": "knex seed:run --knexfile knexfile.js",
-    "start:prod": "node src/boot.js"
+    "start:prod": "node src/boot.js",
+    "photos": "node scripts/add-product-photos.js",
+    "photos:apply": "node scripts/add-product-photos.js --apply --hide-unphotographed"
   },
   "keywords": [
     "crm",

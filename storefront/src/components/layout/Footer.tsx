@@ -41,9 +41,10 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-white/55 sm:px-6 lg:px-8">
-          {t('ft.rights', { year: new Date().getFullYear(), name: SHOP_NAME })}
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 text-xs text-white/55 sm:px-6 lg:px-8">
+          <p>{t('ft.rights', { year: new Date().getFullYear(), name: SHOP_NAME })}</p>
+          <Link to="/photo-credits" className="underline-offset-2 hover:text-white hover:underline">{t('ft.credits')}</Link>
+        </div>
       </div>
     </footer>
   );

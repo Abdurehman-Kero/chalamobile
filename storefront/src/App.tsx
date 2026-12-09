@@ -14,6 +14,7 @@ const Orders = lazy(() => import('./pages/Orders'));
 const OrderDetail = lazy(() => import('./pages/OrderDetail'));
 const Notifications = lazy(() => import('./pages/Notifications'));
 const Contact = lazy(() => import('./pages/Contact'));
+const PhotoCredits = lazy(() => import('./pages/PhotoCredits'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // After the first screen has appeared, fetch the other pages quietly, so moving to them is instant.
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="orders/:id" element={<OrderDetail />} />
             <Route path="notifications" element={<Notifications />} />
           </Route>
+          <Route path="photo-credits" element={<PhotoCredits />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

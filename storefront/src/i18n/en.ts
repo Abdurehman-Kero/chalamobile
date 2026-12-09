@@ -313,6 +313,11 @@ export const en = {
   'ft.orders': 'My orders',
   'ft.notifications': 'Notifications',
   'ft.cart': 'Cart',
+  'ft.credits': 'Photo credits',
+  'credits.title': 'Photo credits',
+  'credits.intro': 'The product photos on this site are free-licence pictures from Wikimedia Commons, used under the licences shown. Thank you to the photographers.',
+  'credits.by': 'Photo by {name}',
+  'credits.source': 'Source',
   'ft.rights': '© {year} {name}. All rights reserved. Prices are in Ethiopian Birr (Br).',
 
   // Messages and errors

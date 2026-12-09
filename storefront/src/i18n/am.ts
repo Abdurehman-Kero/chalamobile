@@ -303,6 +303,11 @@ export const am: Dict = {
   'ft.orders': 'ትዕዛዞቼ',
   'ft.notifications': 'ማሳወቂያዎች',
   'ft.cart': 'ጋሪ',
+  'ft.credits': 'የፎቶ ምስጋና',
+  'credits.title': 'የፎቶ ምስጋና',
+  'credits.intro': 'በዚህ ድረ-ገጽ ላይ ያሉት የምርት ፎቶዎች ከዊኪሚዲያ ኮመንስ የተወሰዱ ነጻ ፈቃድ ያላቸው ምስሎች ናቸው፤ በተጠቀሱት ፈቃዶች መሠረት ጥቅም ላይ ውለዋል። ፎቶ አንሺዎችን እናመሰግናለን።',
+  'credits.by': 'ፎቶ፦ {name}',
+  'credits.source': 'ምንጭ',
   'ft.rights': '© {year} {name}። መብቱ በሕግ የተጠበቀ ነው። ዋጋዎች በኢትዮጵያ ብር (Br) ናቸው።',
 
   'err.title': 'ይህን መጫን አልቻልንም',
