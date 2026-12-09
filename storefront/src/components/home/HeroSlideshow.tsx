@@ -88,25 +88,34 @@ export function HeroSlideshow({ total }: { total: number }) {
         onPointerUp={onPointerUp}
         onPointerCancel={() => { swipe.current = null; }}
       >
-        {/* The photos. Stacked and cross-faded; only the current one is opaque. */}
+        {/* The photos. Stacked and cross-faded; only the current one is opaque. Each slide is a soft,
+            blurred copy of its own photo (so the area behind the text takes the photo's colours, never
+            black) with the sharp photo on top, melting into it. */}
         {SLIDES.map((slide, i) => {
           const widths = slide.widths ?? WIDTHS;
+          const backdropOnWide = slide.full ? 'lg:hidden' : '';
           return (
             <div
               key={slide.name}
-              className={`hero-photo absolute inset-x-0 bottom-0 -z-10 h-[44%] transition-opacity duration-700 ease-in-out sm:h-[46%] ${slide.full ? 'hero-photo-full lg:inset-0 lg:h-full' : 'lg:inset-y-0 lg:left-[42%] lg:h-full'} ${i === index ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute inset-0 -z-10 transition-opacity duration-700 ease-in-out ${i === index ? 'opacity-100' : 'opacity-0'}`}
             >
               <img
-                src={`/hero/${slide.name}-${widths[1]}.webp`}
-                srcSet={widths.map(w => `/hero/${slide.name}-${w}.webp ${w}w`).join(', ')}
-                sizes={slide.full ? '(min-width: 1280px) 1216px, 100vw' : '(min-width: 1024px) 65vw, 100vw'}
-                alt="" aria-hidden="true" draggable={false}
-                loading={i === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'}
-                style={{ '--pos-m': slide.mobile, '--pos-d': slide.desktop } as CSSProperties}
-                className="h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos-d)]"
+                src={`/hero/${slide.name}-${widths[0]}.webp`} alt="" aria-hidden="true" draggable={false}
+                loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+                className={`absolute inset-0 h-full w-full scale-125 object-cover blur-3xl ${backdropOnWide}`}
               />
-              {/* A light, even darkening so white text and controls stay readable on bright photos. */}
-              {!slide.full && <div className="absolute inset-0 bg-black/20" />}
+              <div className={`absolute inset-0 bg-black/30 ${backdropOnWide}`} />
+              <div className={`hero-photo absolute inset-x-0 bottom-0 h-[44%] sm:h-[46%] ${slide.full ? 'hero-photo-full lg:inset-0 lg:h-full' : 'lg:inset-y-0 lg:left-[42%] lg:h-full'}`}>
+                <img
+                  src={`/hero/${slide.name}-${widths[1]}.webp`}
+                  srcSet={widths.map(w => `/hero/${slide.name}-${w}.webp ${w}w`).join(', ')}
+                  sizes={slide.full ? '(min-width: 1280px) 1216px, 100vw' : '(min-width: 1024px) 65vw, 100vw'}
+                  alt="" aria-hidden="true" draggable={false}
+                  loading={i === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'}
+                  style={{ '--pos-m': slide.mobile, '--pos-d': slide.desktop } as CSSProperties}
+                  className="h-full w-full object-cover [object-position:var(--pos-m)] lg:[object-position:var(--pos-d)]"
+                />
+              </div>
             </div>
           );
         })}
