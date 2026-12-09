@@ -5,7 +5,7 @@ const URL_KEY = 'custom_backend_url';
 const TOKEN_KEY = 'auth_token';
 
 // The live server. Every build talks to it by default.
-export const PRODUCTION_URL = 'https://chalamob-backend.onrender.com/api';
+export const PRODUCTION_URL = 'https://api.abdurehman.com/api';
 // Only offered while developing: an emulator, or a phone on a USB cable.
 export const EMULATOR_URL = 'http://10.0.2.2:3001/api';
 export const USB_URL = 'http://127.0.0.1:3001/api';

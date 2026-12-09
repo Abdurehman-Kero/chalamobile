@@ -1,4 +1,6 @@
-// Production start: bring the database up to date, then start the server, all in one process.
+// Production start: start the server and bring the database up to date, all in one process.
+// The server listens first and holds requests until the database is ready, so a database
+// problem is answered with a clear error instead of leaving phones waiting for nothing.
 //
 // A free host puts the server to sleep when idle and runs the start command again on every
 // wake-up. Doing the setup here, instead of starting several separate commands, makes each
@@ -14,7 +16,7 @@ const env = process.env.NODE_ENV || 'development';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function prepareDatabase() {
-  // The database may itself still be waking up, so a few tries before giving up.
+  // The database may be waking up or briefly down, so keep trying, less often as time passes.
   for (let attempt = 1; ; attempt++) {
     const db = knexLib(config[env]);
     try {
@@ -23,13 +25,15 @@ async function prepareDatabase() {
       await db.seed.run();
       return;
     } catch (err) {
-      console.error(`[boot] database setup failed (try ${attempt}/5): ${explainDbError(err)}`);
-      if (attempt >= 5) process.exit(1);
-      await wait(5000);
+      console.error(`[boot] database setup failed (try ${attempt}): ${explainDbError(err)}`);
+      await wait(Math.min(attempt * 5000, 30000));
     } finally {
       await db.destroy();
     }
   }
 }
 
-prepareDatabase().then(() => require('./index'));
+const dbState = require('./db/state');
+dbState.hold();
+require('./index');
+prepareDatabase().then(dbState.open);

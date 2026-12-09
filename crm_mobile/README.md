@@ -17,7 +17,7 @@ The app has no `.env`; the server address is a single constant in `src/api/axios
 ## Connect the app to the backend
 
 The app talks to the live server by default (`PRODUCTION_URL` in `src/api/axios.ts`,
-currently `https://chalamob-backend.onrender.com`). Staff install it and sign in; there is
+currently `https://api.abdurehman.com`). Staff install it and sign in; there is
 nothing to configure.
 
 - **Release builds use HTTPS only.** Plain `http` is blocked by the Android network

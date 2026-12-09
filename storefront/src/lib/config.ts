@@ -1,5 +1,5 @@
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '')
-  || 'https://chalamob-backend.onrender.com/api';
+  || 'https://api.abdurehman.com/api';
 
 export const SHOP_PHONE: string = (import.meta.env.VITE_SHOP_PHONE as string | undefined) || '+251911720282';
 export const SHOP_NAME = 'Chala Mobile';
