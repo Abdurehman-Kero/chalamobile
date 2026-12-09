@@ -75,7 +75,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   mask-image: linear-gradient(to bottom, transparent, #000 40%);
 }
 @media (min-width: 1024px) {
-  .hero-photo {
+  .hero-photo-full { -webkit-mask-image: none; mask-image: none; }
+  .hero-photo:not(.hero-photo-full) {
     -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 52%);
     mask-image: linear-gradient(to right, transparent 6%, #000 52%);
   }
