@@ -4,11 +4,11 @@ import { getHome } from '../api/shop';
 import { errorMessage } from '../api/client';
 import { categoryName, useT, type Key } from '../i18n';
 import { SHOP_PHONE, SHOP_PHONE_DISPLAY } from '../lib/config';
-import { formatBr, productPath } from '../lib/format';
 import type { HomeData, Product } from '../types';
 import { Icon, type IconName } from '../components/ui/Icon';
 import { ErrorState, PageLoader } from '../components/ui/States';
 import { Seo } from '../components/ui/Seo';
+import { PhoneShowcase } from '../components/home/PhoneShowcase';
 import { ProductImage } from '../components/product/ProductImage';
 import { ProductCard } from '../components/product/ProductCard';
 import { ProductExplorer } from '../components/product/ProductExplorer';
@@ -23,7 +23,6 @@ const wrap = `mx-auto w-full max-w-7xl ${pad}`;
  */
 function Hero({ data }: { data: HomeData }) {
   const t = useT();
-  const product = data.hero;
   return (
     <section className={`${wrap} pt-1 sm:pt-2`} aria-label={t('home.title')}>
       <div className="overflow-hidden rounded-2xl bg-night text-white sm:rounded-3xl">
@@ -49,28 +48,7 @@ function Hero({ data }: { data: HomeData }) {
             </div>
           </div>
 
-          {product && (
-            <Link
-              to={productPath(product.id)}
-              className="group block w-[34vw] max-w-[150px] rounded-xl bg-surface p-1.5 text-ink shadow-pop sm:w-[200px] sm:rounded-2xl sm:p-3 md:ml-auto md:w-full md:max-w-sm"
-              aria-label={`${t('home.featured')}: ${product.name}, ${formatBr(product.price)}`}
-            >
-              <ProductImage
-                src={product.image} alt="" width={800} eager
-                sizes="(min-width: 768px) 360px, 150px"
-                className="aspect-square w-full rounded-lg sm:rounded-xl"
-                imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <p className="px-1 pb-0.5 pt-1.5 text-center text-xs font-bold sm:hidden">{formatBr(product.price)}</p>
-              <div className="hidden items-center justify-between gap-3 px-2 pb-1.5 pt-3 sm:flex">
-                <span className="min-w-0">
-                  <span className="block text-[11px] font-semibold uppercase tracking-wide text-brand-ink">{t('home.featured')}</span>
-                  <span className="block truncate text-base font-semibold">{product.name}</span>
-                </span>
-                <span className="shrink-0 text-lg font-bold">{formatBr(product.price)}</span>
-              </div>
-            </Link>
-          )}
+          <PhoneShowcase />
         </div>
       </div>
     </section>
