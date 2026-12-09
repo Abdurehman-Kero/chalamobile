@@ -69,10 +69,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* The phones in the home banner drift gently up and down. */
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(-3deg); } }
-.float { animation: float 5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+/* The home banner photo melts into the dark panel behind the text: from the top on a phone, from the left on a wide screen. */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 52%);
+    mask-image: linear-gradient(to right, transparent 6%, #000 52%);
+  }
+}
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.35s ease-out both; }

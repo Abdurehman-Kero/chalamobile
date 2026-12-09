@@ -3,12 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import { getHome } from '../api/shop';
 import { errorMessage } from '../api/client';
 import { categoryName, useT, type Key } from '../i18n';
-import { SHOP_PHONE, SHOP_PHONE_DISPLAY } from '../lib/config';
+import { SHOP_PHONE_DISPLAY } from '../lib/config';
 import type { HomeData, Product } from '../types';
 import { Icon, type IconName } from '../components/ui/Icon';
 import { ErrorState, PageLoader } from '../components/ui/States';
 import { Seo } from '../components/ui/Seo';
-import { PhoneShowcase } from '../components/home/PhoneShowcase';
+import { HeroSlideshow } from '../components/home/HeroSlideshow';
 import { ProductImage } from '../components/product/ProductImage';
 import { ProductCard } from '../components/product/ProductCard';
 import { ProductExplorer } from '../components/product/ProductExplorer';
@@ -16,44 +16,6 @@ import { Rail } from '../components/product/Rail';
 
 const pad = 'px-4 sm:px-6 lg:px-8';
 const wrap = `mx-auto w-full max-w-7xl ${pad}`;
-
-/**
- * The banner. On a phone it is short, so products are one scroll away: the headline and one
- * button on the left, the featured product's photo on the right. It grows on larger screens.
- */
-function Hero({ data }: { data: HomeData }) {
-  const t = useT();
-  return (
-    <section className={`${wrap} pt-1 sm:pt-2`} aria-label={t('home.title')}>
-      <div className="overflow-hidden rounded-2xl bg-night text-white sm:rounded-3xl">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-3 p-4 sm:gap-8 sm:p-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:p-14">
-          <div className="min-w-0">
-            <p className="hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90 sm:inline-flex">
-              <Icon name="store" size={14} className="text-brand" /> {t('home.productsInShop', { n: data.total })}
-            </p>
-            <h1 className="text-[1.15rem] font-bold leading-[1.2] tracking-tight sm:mt-4 sm:text-5xl sm:leading-[1.1]">
-              {t('home.title')}
-            </h1>
-            <p className="mt-2 line-clamp-2 text-[12.5px] leading-snug text-white/75 sm:mt-4 sm:line-clamp-none sm:max-w-md sm:text-lg sm:leading-relaxed">
-              {t('home.sub')}
-            </p>
-            <div className="mt-3 flex items-center gap-2 sm:mt-7 sm:gap-3">
-              <Link to="/shop" className="inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-4 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover sm:min-h-12 sm:px-6 sm:text-base">
-                {t('home.shopNow')} <Icon name="chevronRight" size={17} className="hidden min-[400px]:block" />
-              </Link>
-              <a href={`tel:${SHOP_PHONE}`} aria-label={t('home.callToOrder')}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/30 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:min-h-12 sm:px-6 sm:text-base">
-                <Icon name="phone" size={18} /> <span className="hidden sm:inline">{t('home.callToOrder')}</span>
-              </a>
-            </div>
-          </div>
-
-          <PhoneShowcase />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const PERKS: { icon: IconName; title: Key; text: Key }[] = [
   { icon: 'truck', title: 'perk.delivery', text: 'perk.deliveryText' },
@@ -158,7 +120,7 @@ export default function Home() {
         <ErrorState message={errorMessage(error)} onRetry={() => refetch()} />
       ) : (
         <>
-          <Hero data={data} />
+          <HeroSlideshow total={data.total} />
           <Perks />
           <Categories data={data} />
 
